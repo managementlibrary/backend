@@ -1,0 +1,18 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /library-management
+
+spring:
+  datasource:
+    url: ${DBMS_CONNECTION:jdbc:mysql://127.0.0.1:3306/library_db}
+    driverClassName: "com.mysql.cj.jdbc.Driver"
+    username: ${DBMS_USERNAME:root}
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  output:
+    ansi:
+      enabled: always
