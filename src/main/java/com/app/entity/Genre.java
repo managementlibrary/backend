@@ -4,10 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -20,6 +17,7 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Genre {
 
     @Id
@@ -32,14 +30,14 @@ public class Genre {
     @NotBlank(message = "Genra name mandatory")
     private String name;
 
-    @Size(max = 500 , message = "description must not exceed 500 characters")
+    @Size(max = 500, message = "description must not exceed 500 characters")
     private String description;
 
     @Min(value = 0, message = "display order cannot be negative")
     private Integer displayOrder = 0;
 
     @Column(nullable = false)
-    private  Boolean active= true;
+    private Boolean active = true;
 
     @ManyToOne
     private Genre parentGenere;

@@ -1,6 +1,6 @@
 package com.app.controller;
 
-import com.app.entity.Genre;
+import com.app.payload.dto.GenreDTO;
 import com.app.service.GenreService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +17,8 @@ public class GenreController {
     private final GenreService genreService;
 
     @PostMapping("/create")
-    public ResponseEntity<Genre> addGenre(@RequestBody Genre genre) {
-        Genre createdGenre = genreService.createGenre(genre);
+    public ResponseEntity<GenreDTO> addGenre(@RequestBody GenreDTO genre) {
+        GenreDTO createdGenre = genreService.createGenre(genre);
         return ResponseEntity.ok(createdGenre);
     }
 }

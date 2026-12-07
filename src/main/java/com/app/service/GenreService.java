@@ -1,7 +1,7 @@
 package com.app.service;
 
-import com.app.entity.Genre;
+import com.app.payload.dto.GenreDTO;
 
 public interface GenreService {
-    Genre createGenre(Genre genre);
+    GenreDTO createGenre(GenreDTO genre);
 }
