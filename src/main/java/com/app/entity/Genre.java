@@ -40,7 +40,7 @@ public class Genre {
     private Boolean active = true;
 
     @ManyToOne
-    private Genre parentGenere;
+    private Genre parentGenre;
 
     @OneToMany
     private List<Genre> subGenres = new ArrayList<Genre>();
