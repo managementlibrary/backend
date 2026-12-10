@@ -39,7 +39,7 @@ public class Book {
 
     private String description;
 
-    private String pages;
+    private Integer pages;
 
     private String language;
 

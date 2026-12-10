@@ -39,8 +39,8 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     long countByActiveTrue();
 
-    @Query(
-            "select count(b) from Book b where b.avallableCopies>0 and b.active=true"
-    )
+    @Query("""
+            SELECT COUNT(b) FROM Book b WHERE b.avallableCopies>0 AND b.active=true
+            """)
     long countAvailableBooks();
 }
