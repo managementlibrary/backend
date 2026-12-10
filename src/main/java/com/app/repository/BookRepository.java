@@ -18,17 +18,18 @@ public interface BookRepository extends JpaRepository<Book, Long> {
 
     // book -java programing
     //
-    @Query(
-            "select b from Book b where" +
-                    ":searchTerm is null OR " +
-                    "lower(b.title) like lower(concat('%', :searchTerm, '%')) OR " +
-                    "lower(b.author) like lower(concat('%', :searchTerm, '%')) OR " +
-                    "lower(b.isbn) like lower(concat('%', :searchTerm, '%')) OR " +
-                    "(:genreId is null or b.genre.id=:genreId) AND " +
-                    "(:availableOnly == false Or b.availableCopies>0 ) AND " +
-
-                    "b.active=true"
-    )
+    @Query("""
+            SELECT b FROM Book b
+            WHERE b.active = true
+              AND (
+                    :searchTerm IS NULL
+                    OR LOWER(b.title)  LIKE LOWER(CONCAT('%', :searchTerm, '%'))
+                    OR LOWER(b.author) LIKE LOWER(CONCAT('%', :searchTerm, '%'))
+                    OR LOWER(b.isbn)   LIKE LOWER(CONCAT('%', :searchTerm, '%'))
+                  )
+              AND (:genreId IS NULL OR b.genre.id = :genreId)
+              AND (:availableOnly = false OR b.availableCopies > 0)
+            """)
     Page<BookDTO> searchBooksWithFilters(
             @Param("searchTerm") String searchTerm,
             @Param("genreId") Long genreId,
