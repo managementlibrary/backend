@@ -58,8 +58,10 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookDTO getBookByIsbn(String isbn) {
-        return null;
+    public BookDTO getBookByIsbn(String isbn) throws BookException {
+        Book book = bookRepository.findByIsbn(isbn)
+                .orElseThrow(() -> new BookException("Book not found"));
+        return bookMapper.toDTO(book);
     }
 
     @Override

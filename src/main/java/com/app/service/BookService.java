@@ -14,7 +14,7 @@ public interface BookService {
 
     BookDTO getBookById(Long bookId) throws BookException;
 
-    BookDTO getBookByIsbn(String isbn);
+    BookDTO getBookByIsbn(String isbn) throws BookException;
 
     BookDTO updateBook(BookDTO bookDTO);
 
