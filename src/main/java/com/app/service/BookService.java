@@ -18,9 +18,9 @@ public interface BookService {
 
     BookDTO updateBook(Long bookId, BookDTO bookDTO) throws BookException;
 
-    void deleteBook(Long bookId);
+    void deleteBook(Long bookId) throws BookException;
 
-    void hardDeleteBook(Long bookDTO);
+    void hardDeleteBook(Long bookId) throws BookException;
 
     PageResponse<BookDTO> searchBooksWithFilters(
             BookSearchRequest searchRequest

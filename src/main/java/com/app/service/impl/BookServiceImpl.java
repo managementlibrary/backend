@@ -78,13 +78,19 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public void deleteBook(Long bookId) {
-      
+    public void deleteBook(Long bookId) throws BookException {
+        Book existingBook = bookRepository.findById(bookId)
+                .orElseThrow(() -> new BookException("Book not found"));
+        existingBook.setActive(false);
+        bookRepository.save(existingBook);
     }
 
     @Override
-    public void hardDeleteBook(Long bookDTO) {
-
+    public void hardDeleteBook(Long bookId) throws BookException {
+        Book existingBook = bookRepository.findById(bookId)
+                .orElseThrow(() -> new BookException("Book not found"));
+        existingBook.setActive(false);
+        bookRepository.delete(existingBook);
     }
 
     @Override
