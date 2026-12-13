@@ -1,5 +1,6 @@
 package com.app.service;
 
+import com.app.exception.BookException;
 import com.app.payload.dto.BookDTO;
 import com.app.payload.request.BookSearchRequest;
 import com.app.payload.response.PageResponse;
@@ -7,9 +8,9 @@ import com.app.payload.response.PageResponse;
 import java.util.List;
 
 public interface BookService {
-    BookDTO createBook(BookDTO bookDTO);
+    BookDTO createBook(BookDTO bookDTO) throws BookException;
 
-    List<BookDTO> createBooksBulk();
+    List<BookDTO> createBooksBulk(List<BookDTO> bookDTOs) throws BookException;
 
     BookDTO getBookById(Long bookId);
 
