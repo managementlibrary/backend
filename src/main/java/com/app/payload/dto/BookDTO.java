@@ -43,7 +43,7 @@ public class BookDTO {
     private String language;
 
     @Min(value = 1, message = "Pages must be at least 1")
-    @Min(value = 50000, message = "Pages must not exceed 50000")
+    @Max(value = 50000, message = "Pages must not exceed 50000")
     private Integer pages;
 
     @Size(max = 2000, message = "Description must not exceed 2000 character")
@@ -69,7 +69,7 @@ public class BookDTO {
     private Boolean alreadyHaveReservation;
 
     private Boolean active;
-    
+
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
