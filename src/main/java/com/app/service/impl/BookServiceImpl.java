@@ -11,6 +11,7 @@ import com.app.service.BookService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -39,13 +40,21 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<BookDTO> createBooksBulk(List<BookDTO> bookDTOs) {
-        return List.of();
+    public List<BookDTO> createBooksBulk(List<BookDTO> bookDTOs) throws BookException {
+        List<BookDTO> createdBooks = new ArrayList<>();
+
+        for (BookDTO bookDTO : bookDTOs) {
+            BookDTO book = createBook(bookDTO);
+            createdBooks.add(book);
+        }
+        return createdBooks;
     }
 
     @Override
-    public BookDTO getBookById(Long bookId) {
-        return null;
+    public BookDTO getBookById(Long bookId) throws BookException {
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new BookException("Book not found"));
+        return bookMapper.toDTO(book);
     }
 
     @Override

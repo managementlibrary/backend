@@ -12,7 +12,7 @@ public interface BookService {
 
     List<BookDTO> createBooksBulk(List<BookDTO> bookDTOs) throws BookException;
 
-    BookDTO getBookById(Long bookId);
+    BookDTO getBookById(Long bookId) throws BookException;
 
     BookDTO getBookByIsbn(String isbn);
 
