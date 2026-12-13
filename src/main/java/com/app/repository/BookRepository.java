@@ -1,7 +1,6 @@
 package com.app.repository;
 
 import com.app.entity.Book;
-import com.app.payload.dto.BookDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -30,7 +29,7 @@ public interface BookRepository extends JpaRepository<Book, Long> {
               AND (:genreId IS NULL OR b.genre.id = :genreId)
               AND (:availableOnly = false OR b.availableCopies > 0)
             """)
-    Page<BookDTO> searchBooksWithFilters(
+    Page<Book> searchBooksWithFilters(
             @Param("searchTerm") String searchTerm,
             @Param("genreId") Long genreId,
             @Param("availableOnly") boolean availableOnly,

@@ -9,10 +9,15 @@ import com.app.payload.response.PageResponse;
 import com.app.repository.BookRepository;
 import com.app.service.BookService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -95,16 +100,55 @@ public class BookServiceImpl implements BookService {
 
     @Override
     public PageResponse<BookDTO> searchBooksWithFilters(BookSearchRequest searchRequest) {
-        return null;
+        Pageable pageable = createPageable(searchRequest.getPage(),
+                searchRequest.getSize(),
+                searchRequest.getSortBy(),
+                searchRequest.getSortDirection());
+
+        Page<Book> bookPage = bookRepository.searchBooksWithFilters(
+                searchRequest.getSearchTerm(),
+                searchRequest.getGenreId(),
+                searchRequest.getAvailableOnly(),
+                pageable
+        );
+        return convertToPageResponse(bookPage);
     }
 
     @Override
     public long getTotalActiveBooks() {
-        return 0;
+        return bookRepository.countByActiveTrue();
     }
 
     @Override
     public long getTotalAvailableBooks() {
-        return 0;
+        return bookRepository.countAvailableBooks();
+    }
+
+    private Pageable createPageable(int page, int size, String sortBy, String sortDirection) {
+        size = Math.min(size, 10);
+        size = Math.max(size, 1);
+
+        Sort sort = sortDirection.equalsIgnoreCase("ASC")
+                ? Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
+
+        return PageRequest.of(page, size, sort);
+
+    }
+
+    private PageResponse<BookDTO> convertToPageResponse(Page<Book> books) {
+        List<BookDTO> bookDTOS = books.getContent()
+                .stream()
+                .map(bookMapper::toDTO)
+                .collect(Collectors.toList());
+
+        return new PageResponse<>(bookDTOS,
+                books.getNumber(),
+                books.getSize(),
+                books.getTotalElements(),
+                books.getTotalPages(),
+                books.isLast(),
+                books.isFirst(),
+                bookDTOS.isEmpty()
+        );
     }
 }
