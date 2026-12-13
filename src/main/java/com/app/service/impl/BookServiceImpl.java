@@ -65,13 +65,21 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookDTO updateBook(BookDTO bookDTO) {
-        return null;
+    public BookDTO updateBook(Long bookId, BookDTO bookDTO) throws BookException {
+        Book existingBook = bookRepository.findById(bookId).orElseThrow(
+                () -> new BookException("Book not found")
+        );
+
+        bookMapper.updateEntityFromDTO(bookDTO, existingBook);
+        existingBook.isAvailableCopesValid();
+        Book savedBook = bookRepository.save(existingBook);
+
+        return bookMapper.toDTO(savedBook);
     }
 
     @Override
     public void deleteBook(Long bookId) {
-
+      
     }
 
     @Override
