@@ -34,8 +34,8 @@ public class JwtValidator extends OncePerRequestFilter {
             try {
                 SecretKey key = Keys.hmacShaKeyFor(JwtConstant.SECRET_KEY.getBytes());
                 Claims claims = Jwts.parser()
-                        .verifyWith(key).build().
-                        parseClaimsJws(jwt)
+                        .verifyWith(key)
+                        .build().parseClaimsJws(jwt)
                         .getPayload();
 
                 String email = String.valueOf(claims.get("email"));
@@ -54,5 +54,6 @@ public class JwtValidator extends OncePerRequestFilter {
                 throw new BadCredentialsException("Invalid JWT secret key");
             }
         }
+        filterChain.doFilter(request, response);
     }
 }
