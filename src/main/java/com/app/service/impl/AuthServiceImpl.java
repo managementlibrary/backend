@@ -11,6 +11,8 @@ import com.app.payload.response.AuthResponse;
 import com.app.repository.PasswordResetTokenRepository;
 import com.app.repository.UserRepository;
 import com.app.service.AuthService;
+import com.app.service.EmailService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -31,6 +33,7 @@ public class AuthServiceImpl implements AuthService {
     private final JwtProvider jwtProvider;
     private final CustomUserServiceImpl customUserServiceImpl;
     private final PasswordResetTokenRepository passwordResetTokenRepository;
+    private final EmailService emailService;
 
     @Override
     public AuthResponse login(String username, String password) throws UserException {
@@ -101,9 +104,9 @@ public class AuthServiceImpl implements AuthService {
         return authResponse;
     }
 
-    @Override
+    @Transactional
     public void createPasswordResetToken(String email) throws UserException {
-        String frontendUrl = "";
+        String frontendUrl = "http://localhost:5173/";
 
         User user = userRepository.findByEmail(email);
 
@@ -126,10 +129,25 @@ public class AuthServiceImpl implements AuthService {
         String body = "You requested to reset your password. User this link (valid 5 minutes): " + resetLink;
 
         /* sent mail */
+        emailService.sendEmail(user.getEmail(), subject, body);
     }
 
-    @Override
-    public void resetPassword(String token, String password) {
+    @Transactional
+    public void resetPassword(String token, String password) throws Exception {
+        PasswordResetToken resetToken = passwordResetTokenRepository
+                .findByToken(token)
+                .orElseThrow(
+                        () -> new Exception("Token not valid")
+                );
 
+        if (resetToken.isExpired()) {
+            passwordResetTokenRepository.delete(resetToken);
+            throw new Exception("Token has expired");
+        }
+
+        User user = resetToken.getUser();
+        user.setPassword(passwordEncoder.encode(password));
+        userRepository.save(user);
+        passwordResetTokenRepository.delete(resetToken);
     }
 }
