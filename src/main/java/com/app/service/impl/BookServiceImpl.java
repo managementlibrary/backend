@@ -30,7 +30,9 @@ public class BookServiceImpl implements BookService {
     public BookDTO createBook(BookDTO bookDTO) throws BookException {
 
         if (bookRepository.existsByIsbn(bookDTO.getIsbn())) {
-            throw new BookException("book with isbn " + bookDTO.getIsbn() + "alrealy exists");
+            throw new BookException(
+                    "book with isbn " + bookDTO.getIsbn() + "alrealy exists"
+            );
         }
 
         Book book = bookMapper.toEntity(bookDTO);

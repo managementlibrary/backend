@@ -1,5 +1,6 @@
 package com.app.configuration;
 
+import jakarta.servlet.DispatcherType;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -25,10 +26,11 @@ public class SecurityConfig {
                 .sessionManagement(managment -> managment.sessionCreationPolicy(
                         SessionCreationPolicy.STATELESS
                 ))
-                .authorizeHttpRequests(Authorize -> Authorize
-                        .requestMatchers("/api/v1/**").authenticated()
-                        .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
-                        .anyRequest().permitAll()
+                .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .anyRequest().authenticated()
                 )
                 .addFilterBefore(new JwtValidator(), BasicAuthenticationFilter.class)
                 .csrf(AbstractHttpConfigurer::disable)
@@ -43,11 +45,13 @@ public class SecurityConfig {
             public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
                 CorsConfiguration corsConfiguration = new CorsConfiguration();
                 corsConfiguration.setAllowCredentials(true);
-                corsConfiguration.setAllowedOrigins(Arrays.asList(
-                        "http://localhost:5173/",
-                        "http://librarymanagement.com/")
+                corsConfiguration.setAllowedOrigins(
+                        Arrays.asList(
+                                "http://localhost:5173/",
+                                "http://librarymanagement.com/"
+                        )
                 );
-                corsConfiguration.setAllowedOrigins(Collections.singletonList("*"));
+                corsConfiguration.setAllowedMethods(Collections.singletonList("*"));
                 corsConfiguration.setAllowedHeaders(Collections.singletonList("*"));
                 corsConfiguration.setExposedHeaders(Collections.singletonList("Authorization"));
                 corsConfiguration.setMaxAge(360L);

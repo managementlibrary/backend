@@ -35,7 +35,7 @@ public class JwtValidator extends OncePerRequestFilter {
                 SecretKey key = Keys.hmacShaKeyFor(JwtConstant.SECRET_KEY.getBytes());
                 Claims claims = Jwts.parser()
                         .verifyWith(key)
-                        .build().parseClaimsJws(jwt)
+                        .build().parseSignedClaims(jwt)
                         .getPayload();
 
                 String email = String.valueOf(claims.get("email"));
