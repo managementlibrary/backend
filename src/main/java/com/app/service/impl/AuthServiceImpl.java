@@ -84,7 +84,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse signup(UserDTO req) throws UserException {
         User user = userRepository.findByEmail(req.getEmail());
 
-        if (user == null) {
+        if (user != null) {
             throw new UserException("Email id already in use");
         }
         User createdUser = new User();
