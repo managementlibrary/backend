@@ -28,6 +28,11 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
 
+    private static final String INVALID_CREDENTIALS = "Email or password is incorrect";
+    private static final String EMAIL_IN_USE = "Email id already in use";
+    private static final String INVALID_RESET_TOKEN = "Reset link is invalid or has expired";
+    private static final long RESET_TOKEN_VALID_MINUTES = 5;
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtProvider jwtProvider;
@@ -46,6 +51,9 @@ public class AuthServiceImpl implements AuthService {
 
         User user = userRepository.findByEmail(username);
 
+        if (user == null) {
+            throw new UserException(INVALID_CREDENTIALS);
+        }
         user.setLastLogin(LocalDateTime.now());
         userRepository.save(user);
 
