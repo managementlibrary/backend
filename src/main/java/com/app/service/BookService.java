@@ -8,6 +8,7 @@ import com.app.payload.response.PageResponse;
 import java.util.List;
 
 public interface BookService {
+
     BookDTO createBook(BookDTO bookDTO) throws BookException;
 
     List<BookDTO> createBooksBulk(List<BookDTO> bookDTOs) throws BookException;
