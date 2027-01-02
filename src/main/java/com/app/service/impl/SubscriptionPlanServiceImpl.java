@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -37,17 +38,33 @@ public class SubscriptionPlanServiceImpl implements SubscriptionPlanService {
     }
 
     @Override
-    public SubscriptionPlanDTO updateSubscriptionPlan(Long planId, SubscriptionPlanDTO planDTO) {
-        return null;
+    public SubscriptionPlanDTO updateSubscriptionPlan(Long planId, SubscriptionPlanDTO planDTO) throws Exception {
+        SubscriptionPlan existingPlan = subscriptionPlanRepository.findById(planId).orElseThrow(
+                () -> new Exception("Plan not found!")
+        );
+        subscriptionPlanMapper.updateEntity(existingPlan, planDTO);
+        User currentUser = userService.getCurrentUser();
+        existingPlan.setUpdatedBy(currentUser.getFullName());
+        SubscriptionPlan updatedPlan = subscriptionPlanRepository.save(existingPlan);
+
+        return subscriptionPlanMapper.toDTO(updatedPlan);
     }
 
     @Override
-    public void deleteSubscriptionPlan(Long planId) {
+    public void deleteSubscriptionPlan(Long planId) throws Exception {
+        SubscriptionPlan existingPlan = subscriptionPlanRepository.findById(planId).orElseThrow(
+                () -> new Exception("Plan not found!")
+        );
 
+        subscriptionPlanRepository.delete(existingPlan);
     }
 
     @Override
     public List<SubscriptionPlanDTO> getAllSubscriptionPlans() {
-        return List.of();
+        List<SubscriptionPlan> subscriptionPlans = subscriptionPlanRepository.findAll();
+        
+        return subscriptionPlans.stream().map(
+                subscriptionPlanMapper::toDTO
+        ).collect(Collectors.toList());
     }
 }

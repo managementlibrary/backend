@@ -56,7 +56,7 @@ public class SubscriptionPlanMapper {
         return plan;
     }
 
-    public void updateEntity(SubscriptionPlanDTO dto, SubscriptionPlan plan) {
+    public void updateEntity(SubscriptionPlan plan, SubscriptionPlanDTO dto) {
         if (plan == null || dto == null) return;
 
         if (dto.getName() != null)
