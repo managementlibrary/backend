@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface SubscriptionPlanService {
 
-    SubscriptionPlanDTO createSubscriptionPlan(SubscriptionPlanDTO planDTO);
+    SubscriptionPlanDTO createSubscriptionPlan(SubscriptionPlanDTO planDTO) throws Exception;
 
     SubscriptionPlanDTO updateSubscriptionPlan(Long planId, SubscriptionPlanDTO planDTO);
 

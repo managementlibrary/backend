@@ -2,7 +2,9 @@ package com.app.mapper;
 
 import com.app.entity.SubscriptionPlan;
 import com.app.payload.dto.SubscriptionPlanDTO;
+import org.springframework.stereotype.Component;
 
+@Component
 public class SubscriptionPlanMapper {
 
     public SubscriptionPlanDTO toDTO(SubscriptionPlan plan) {
