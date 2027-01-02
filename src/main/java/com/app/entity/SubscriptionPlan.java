@@ -44,7 +44,7 @@ public class SubscriptionPlan {
     @Positive(message = "Max days must be positive")
     private Integer maxDaysAllowed;
 
-    private Integer displayOder = 0;
+    private Integer displayOrder = 0;
 
     private Boolean isActive = true;
     private Boolean isFeatured = false;
