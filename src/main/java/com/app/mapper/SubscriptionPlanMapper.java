@@ -53,4 +53,47 @@ public class SubscriptionPlanMapper {
 
         return plan;
     }
+
+    public void updateEntity(SubscriptionPlanDTO dto, SubscriptionPlan plan) {
+        if (plan == null || dto == null) return;
+
+        if (dto.getName() != null)
+            plan.setName(dto.getName());
+
+        if (dto.getDescription() != null)
+            plan.setDescription(dto.getDescription());
+
+        if (dto.getDurationDays() != null)
+            plan.setDurationDays(dto.getDurationDays());
+
+        if (dto.getPrice() != null)
+            plan.setPrice(dto.getPrice());
+
+        if (dto.getCurrency() != null)
+            plan.setCurrency(dto.getCurrency());
+
+        if (dto.getMaxBooksAllowed() != null)
+            plan.setMaxBooksAllowed(dto.getMaxBooksAllowed());
+
+        if (dto.getMaxDaysPerBook() != null)
+            plan.setMaxDaysAllowed(dto.getMaxDaysPerBook());
+
+        if (dto.getDisplayOrder() != null)
+            plan.setDisplayOrder(dto.getDisplayOrder());
+
+        if (dto.getIsActive() != null)
+            plan.setIsActive(dto.getIsActive());
+
+        if (dto.getIsFeatured() != null)
+            plan.setIsFeatured(dto.getIsFeatured());
+
+        if (dto.getBadgeText() != null)
+            plan.setBadgeText(dto.getBadgeText());
+
+        if (dto.getAdminNotes() != null)
+            plan.setAdminNotes(dto.getAdminNotes());
+
+        if (dto.getUpdatedBy() != null)
+            plan.setUpdatedBy(dto.getUpdatedBy());
+    }
 }
